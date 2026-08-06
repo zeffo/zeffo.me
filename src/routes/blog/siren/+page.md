@@ -115,22 +115,16 @@ Finally, we need to create the event loop and run our `main()` coro; we use the 
 
 Lets compare benchmarks:
 
-Our vanilla, sync script:
+The vanilla script:
 ```
-Executed in  141.38 secs    fish           external
-   usr time    2.18 secs  189.00 micros    2.18 secs
-   sys time    0.11 secs  106.00 micros    0.11 secs
+Executed in  141.38 secs
 ```
-Versus the shiny new async script:
+Versus the async script:
 ```
-Executed in    7.25 secs    fish           external
-   usr time    1.28 secs  243.00 micros    1.28 secs
-   sys time    0.14 secs  136.00 micros    0.14 secs
+Executed in    7.25 secs
 ```
-<span class="subtext">*The top left number is the time taken for execution. Don't bother about the rest of them; they are only there for the nerds that know what they mean</span>
 
-
-We get a **20x** performance increase with the async version!
+We get a **20x** performance increase with the async version.
 This is how most SIREN scrapers work; exploiting an internal search api and making requests concurrently to get fast results.
 Well, that's _if_ such an api exists...
 
@@ -139,34 +133,9 @@ Well, that's _if_ such an api exists...
 Some publications don't have a convenient search bar. Or they do, but it's broken or extremely inaccurate.
 This makes things significantly harder. We don't have any textual data to work with; we have images.
 Extracting text from images (a process called [OCR](https://en.wikipedia.org/wiki/Optical_character_recognition)) is extremely taxing on the cpu.
-Not only does it take a lot of compute power, it also takes a lot of time. This is also in part due to the degree of accuracy needed from the SIREN scrapers;
+Not only does it take a lot of compute, it also takes a lot of time. This is also in part due to the degree of accuracy needed from the SIREN scrapers;
 we can only use high-resolution images to ensure sufficient precision. OCR is "CPU-bound" work, and async doesn't help here; there's no waiting time, because the CPU is constantly
-crunching numbers. :(
-In these cases, we use thread-based parallelism, to utilize all our cpu cores and run multiple OCR tasks in parallel. This is very janky in python due to it's [gil](https://en.wikipedia.org/wiki/Global_interpreter_lock).
-But that's a discussion for another time.
-
-## a note for publications
-
-Sifting through api payloads has been an interesting experience.
-
-This `fakeAmountINR` field, for example, from the Indian Express:
-
-![JSON with some really sussy stuff](/blog_assets/siren/siren0.png)
-
-That doesn't seem very ethical...
-
-
-Or this snippet from the Hindustan Times:
-
-![JSON with inconsistent naming](/blog_assets/siren/siren1.png)
-
-I wonder if their engineers have heard of naming conventions or style guides?
-
-It would be amazing if publications would work with researchers and give them easy access to the data they need.
-This whole webscraping business is only happening because there is no proper channel for researchers to access vital data. 
-
-In any case... looks like I'm going to need a whole lot of eye bleach now.
-<br>
+crunching numbers. In these cases, we use thread-based parallelism, to utilize all our cpu cores and run multiple OCR tasks in parallel. This is very janky in python due to it's [GIL](https://en.wikipedia.org/wiki/Global_interpreter_lock).
 
 ---
 <br><br>
