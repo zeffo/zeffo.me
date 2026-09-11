@@ -19,8 +19,8 @@
   <!-- TODO: add padi certs -->
   <img src="./buttons/helm.webp" alt="diver helmet">
   <p>
-    I am deeply interested in dive theory, gas physiology and hyperbaric medicine. <br />
-    I am rescue certified, and I plan to start tec diving in the next few years. 
+    I like dive theory a lot and I'm currently learning about decompression algorithms.<br>
+    Hopefully one day a large pile of cash will show up so I can start tec diving.
   </p>
   At some point I'll probably add a divelog here.
   
