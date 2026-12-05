@@ -60,11 +60,6 @@
             <a href="https://ctp-webr.ing/">catppuccin webring</a>
             <a href="https://ctp-webr.ing/zeffo/next">-&gt;</a>
         </div>
-        <div class="webring" id="scubawebring">
-            <a href="https://dive.zeffo.me/zeffo/previous" class="webring-img"><img src="buttons/seadra.webp" alt="scuba webring previous"></a>
-            <a href="https://dive.zeffo.me/" class="webring-img"><img src="buttons/helm.webp" alt="scuba webring home"></a>
-            <a href="https://dive.zeffo.me/zeffo/next" class="webring-img"><img src="buttons/seadra.webp" style="transform: rotateY(180deg)" alt="scuba webring next"></a>
-        </div>
   </div>
 </div>
 
@@ -188,31 +183,12 @@
         text-shadow: none;
     }
 
-    .webring-img {
-        font-size: 0;
-    }
-
     #ctpwebring {
         border-radius: 6px;
         gap: 10px;
         background: linear-gradient(45deg, var(--pink), var(--red), var(--peach));
         border-radius: 6px;
         padding: 0 5px;
-    }
-
-    #scubawebring {
-        gap: 30px;
-    }
-
-    #scubawebring .webring-img {
-        image-rendering: auto;
-        image-rendering: crisp-edges;
-        image-rendering: pixelated;
-        image-rendering: -webkit-optimize-contrast;
-    }
-
-    #scubawebring > a:hover {
-        filter: drop-shadow(0 0 .25rem var(--yellow));
     }
     
 </style>
