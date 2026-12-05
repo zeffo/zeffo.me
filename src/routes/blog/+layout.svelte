@@ -1,3 +1,13 @@
+<script>
+  /**
+   * @typedef {Object} Props
+   * @property {import('svelte').Snippet} [children]
+   */
+
+  /** @type {Props} */
+  let { children } = $props();
+</script>
+
 
 <style>
   /* #daydreams { */
@@ -22,5 +32,5 @@
 	<title>aman/blog</title>
 </svelte:head>
 <div class="daydreams-wrapper">
-  <slot />
+  {@render children?.()}
 </div>

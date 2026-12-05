@@ -8,9 +8,7 @@ export default defineConfig({
   plugins: [
     mdsvex({
       extensions: [".svelte.md", ".md", ".svx"],
-      templates: 
-        { default: "./src/routes/blog/blog_layout.svelte" }
-      ,
+      templates: { default: "./src/routes/blog/blog_layout.svelte" },
       heading_ids: true,
       smart_punctuation: true,
     }),

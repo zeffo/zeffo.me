@@ -1,8 +1,10 @@
 <script>
+    import { run } from 'svelte/legacy';
+
     import Footer from "../components/Footer.svelte";
     import Nav from "../components/Nav.svelte";
     import { fly } from "svelte/transition";
-    export let data;
+    let { data, children } = $props();
 
     let pages = {
         "/": "home",
@@ -12,8 +14,10 @@
     }
 
     let keys = Object.keys(pages);
-    let previous = ['', ''];
-    $: previous = [previous[1], data.pathname];
+    let previous = $state(['', '']);
+    run(() => {
+        previous = [previous[1], data.pathname];
+    });
 
     function extract(path) {
         let split = path.split('/');
@@ -45,11 +49,11 @@
     {#if enable_transitions}
         {#key data.pathname}
             <div class="transition" in:fly={{ duration: transition_duration, delay: transition_delay, ...getDirection() }} out:fly={{ duration: transition_duration, ...getDirection(false)}}>
-                <slot />
+                {@render children?.()}
             </div>
         {/key}
     {:else}
-        <slot />
+        {@render children?.()}
     {/if}
 <Footer />
 
