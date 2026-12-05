@@ -84,7 +84,7 @@ Let's start with coroutines. These are special functions which can be suspended 
 These are created primarily with the `async def` syntax. They're also called `async functions` to distinguish them from `coroutine objects`, which are what they return.
 Our code has two coroutines; `get_page` and `main`. When we call them, we get a coroutine object. You can open an asyncio REPL with `python -m asyncio` and try it out:
 
-```md
+```repl
 >>> async def foo():
 ...     print("bar")
 ...
@@ -97,7 +97,7 @@ RuntimeWarning: Enable tracemalloc to get the object allocation traceback
 We get a RuntimeWarning, because calling `foo()` doesn't actually execute it; as you can see, "bar" was never printed.
 As the warning says, we need to `await` it.
 
-```md
+```repl
 >>> async def foo():
 ...     print("bar")
 ...
