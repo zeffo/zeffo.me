@@ -28,4 +28,4 @@ export type Cat = {
   records: string[];
   sex: Sex;
   thumbnail: string;
-}
+};

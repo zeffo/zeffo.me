@@ -1,4 +1,4 @@
-# zeffo.me 
+# zeffo.me
 
 ## Developing
 
@@ -13,11 +13,10 @@ yarn run dev -- --open
 
 ## Building
 
-To create a production version of the site: 
+To create a production version of the site:
 
 ```bash
 yarn run build
 ```
 
 You can preview the production build with `yarn run preview`.
-

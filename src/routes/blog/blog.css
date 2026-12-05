@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Recursive:wght,MONO@350,0..1&display=swap'); 
+@import url("https://fonts.googleapis.com/css2?family=Recursive:wght,MONO@350,0..1&display=swap");
 
 .blog {
   h1 {
@@ -41,19 +41,18 @@
     opacity: 50%;
   }
 
-  @media(max-width: 800px) {
+  @media (max-width: 800px) {
     iframe {
       width: 90vw;
-      height: 30vh; 
+      height: 30vh;
     }
   }
-  @media(min-width: 800px) {
+  @media (min-width: 800px) {
     iframe {
       width: 40vw;
       height: 40vh;
     }
   }
-
 }
 .blog p {
   font-family: "Recursive";
@@ -103,7 +102,6 @@ pre[class*="language-"] {
   padding: 1em;
   margin: 0.5em 0;
   overflow: auto;
-
 }
 
 :not(pre) > code[class*="language-"],
@@ -195,5 +193,3 @@ pre[class*="language-"] {
 .token.deleted {
   color: var(--red);
 }
-
-

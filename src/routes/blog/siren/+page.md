@@ -1,6 +1,6 @@
 ---
-title: webscrapers on steroids 
-description: This blog talks about my work at CMHLP-IMHO, and how we use async python for fast webscraping. 
+title: webscrapers on steroids
+description: This blog talks about my work at CMHLP-IMHO, and how we use async python for fast webscraping.
 date: "2024-05-01"
 categories:
   - python
@@ -8,22 +8,23 @@ categories:
 published: true
 ---
 
-It's May! That means I've been working on the [SIREN](https://cmhlp.org/imho-siren/about-project/) project 
+It's May! That means I've been working on the [SIREN](https://cmhlp.org/imho-siren/about-project/) project
 at the [Centre for Mental Health Law and Policy](https://cmhlp.org/) for an entire year. Our monolith has changed drastically since we started.
 From just a single scraper for Telegraph India, we now have coverage of 12 different publications, complete with a data validation and cleaning layer.
 These webscrapers go through E-paper catalogs to find articles that report on suicide, extracting the metadata of relevant articles and putting it in a spreadsheet
-for researchers to use. As you can imagine, this saves a lot of time that would otherwise be spent on manually finding these articles. 
+for researchers to use. As you can imagine, this saves a lot of time that would otherwise be spent on manually finding these articles.
 
 ## the good part
 
 Turns out that most epapers have a searchbar you can use to search up particular keywords.
-This "solves" the biggest struggle with webscraping epapers: dealing with non-textual data. 
-Scraping textual data is a bajillion times easier than scraping binary data which _should_ be textual; like images of text. 
-And epapers are exactly that. Thankfully, the publications store the text in their database, and their 
-internal APIs query that database whenever someone uses the search function on the webpage. 
+This "solves" the biggest struggle with webscraping epapers: dealing with non-textual data.
+Scraping textual data is a bajillion times easier than scraping binary data which _should_ be textual; like images of text.
+And epapers are exactly that. Thankfully, the publications store the text in their database, and their
+internal APIs query that database whenever someone uses the search function on the webpage.
 These endpoints are easy to find and exploit to anyone who knows how to use their browser's developer tools.
 
 For example, searching for the 10 latest Star Wars articles on News Minute is a simple HTTP GET request:
+
 ```python
 import requests
 resp = requests.get("https://www.thenewsminute.com/api/v1/advanced-search?q=star%20wars&limit=10&offset=0&fields=url,headline,published-at")
@@ -86,7 +87,7 @@ Our code has two coroutines; `get_page` and `main`. When we call them, we get a 
 ```
 >>> async def foo():
 ...     print("bar")
-... 
+...
 >>> foo()
 <console>:1: RuntimeWarning: coroutine 'foo' was never awaited
 RuntimeWarning: Enable tracemalloc to get the object allocation traceback
@@ -105,21 +106,23 @@ bar
 ```
 
 In essence, `await` will suspend the execution of the currently running `awaitable` (like a coroutine) and yield control to the event loop, so that another task may take place.
-Once we've made the initial query, we get the total number of articles. With that information, we know how many queries we need to make; 
+Once we've made the initial query, we get the total number of articles. With that information, we know how many queries we need to make;
 and hence there is no need to make those queries sequentially (making the nth query doesn't require us to know the result of (n-1)th query).
-Instead, we use the [`asyncio.create_task`](https://docs.python.org/3/library/asyncio-task.html#asyncio.create_task) method to schedule execution of the coros. 
+Instead, we use the [`asyncio.create_task`](https://docs.python.org/3/library/asyncio-task.html#asyncio.create_task) method to schedule execution of the coros.
 We maintain a reference to these tasks inside the `tasks` list, which we'll pass to [`asyncio.gather`](https://docs.python.org/3/library/asyncio-task.html#asyncio.gather).
 This will block till all the tasks are done, and all our data has been received.
 Finally, we need to create the event loop and run our `main()` coro; we use the [`asyncio.run`](https://docs.python.org/3/library/asyncio-runner.html#asyncio.run) function for this.
 
-
 Lets compare benchmarks:
 
 The vanilla script:
+
 ```
 Executed in  141.38 secs
 ```
+
 Versus the async script:
+
 ```
 Executed in    7.25 secs
 ```
@@ -138,7 +141,8 @@ we can only use high-resolution images to ensure sufficient precision. OCR is "C
 crunching numbers. In these cases, we use thread-based parallelism, to utilize all our cpu cores and run multiple OCR tasks in parallel. This is very janky in python due to it's [GIL](https://en.wikipedia.org/wiki/Global_interpreter_lock).
 
 ---
+
 <br><br>
 <span class='subtext'>
-  thanks for reading! if you have any suggestions, questions, criticism, et al: my contacts are in the footer.
+thanks for reading! if you have any suggestions, questions, criticism, et al: my contacts are in the footer.
 </span>
