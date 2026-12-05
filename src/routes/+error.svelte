@@ -1,5 +1,5 @@
 <script>
-    import { page } from '$app/stores';
+    import { page } from '$app/state';
 </script>
 
 <style>
@@ -28,7 +28,7 @@
 </style>
 
 <div class="contents">
-    <h1 class="status"> {$page.status} </h1>
-    <p class="message"> ~ {$page.error.message} ~ </p>
+    <h1 class="status"> {page.status} </h1>
+    <p class="message"> ~ {page.error.message} ~ </p>
     <div class="empty"></div>
 </div>

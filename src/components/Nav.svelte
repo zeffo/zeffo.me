@@ -6,8 +6,8 @@
         ["/blog", "blog"],
     ]
 
-    import { page } from '$app/stores';
-    $: url = $page.url.pathname;
+    import { page } from '$app/state';
+    let url = $derived(page.url.pathname);
 </script>
 
 <style>

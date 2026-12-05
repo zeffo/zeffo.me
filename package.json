@@ -8,22 +8,24 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "@sveltejs/adapter-auto": "^3.1.0",
-    "@sveltejs/adapter-cloudflare": "^3.0.1",
-    "@sveltejs/adapter-static": "^3.0.1",
-    "@sveltejs/kit": "^2.0.6",
-    "mdsvex": "^0.11.0",
-    "svelte": "^4.2.8",
-    "vite": "^5.0.11"
+    "@mdsvex/migrate": "^0.2.1",
+    "@sveltejs/adapter-auto": "^9.0.0",
+    "@sveltejs/adapter-cloudflare": "^9.0.1",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.0",
+    "@twinkleplop/theme-catppuccin": "^0.1.7",
+    "mdsvex": "^1.2.0",
+    "svelte": "^5.60.2",
+    "vite": "^8.4.1"
   },
   "type": "module",
   "dependencies": {
-    "@catppuccin/palette": "^1.0.3",
-    "@sveltejs/vite-plugin-svelte": "^3.0.1",
+    "@catppuccin/palette": "^1.8.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "rehype-slug": "^6.0.0",
-    "svelte-preprocess": "^5.1.4",
-    "undici": "^5.26.2",
-    "wrangler": "^3.22.3"
+    "svelte-preprocess": "^6.0.6",
+    "undici": "^8.14.1",
+    "wrangler": "^4.171.0"
   },
   "packageManager": "yarn@4.9.1+sha512.f95ce356460e05be48d66401c1ae64ef84d163dd689964962c6888a9810865e39097a5e9de748876c2e0bf89b232d583c33982773e9903ae7a76257270986538"
 }

@@ -1,8 +1,7 @@
 <script>
-  import "./blog.css";
-  export let title;
-  export let date;
-  export let description;
+  import './blog.css'
+  import '@twinkleplop/theme-catppuccin/dark';
+  let { title, date, description, children } = $props();
 </script>
 
 <svelte:head>
@@ -14,7 +13,7 @@
   <h1>{title}</h1>
   <span class="blog-date">{date}</span>
   <div class="wrap">
-    <slot />
+    {@render children()}
   </div>
 </div>
 

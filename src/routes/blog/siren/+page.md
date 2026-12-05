@@ -36,7 +36,7 @@ This is because python code executes sequentially; whenever we make a request, w
 It's terrible for performance, because the time spent in simply _waiting_ for a response from the News Minute servers is precious time our processor could
 use for other things.
 
-This is where we make things **asynchronous**. All that means is we'll be telling our code when it needs to wait for some I/O to happen, like getting a response from a server,
+This is where we make things _asynchronous_. All that means is we'll be telling our code when it needs to wait for some I/O to happen, like getting a response from a server,
 so that it can do some other work in the meantime. This could also be something like reading from a disk; where the work is not computationally expensive, but rather bound by the time taken for I/O.
 These kinds of "I/O bound" programs benefit greatly from Cooperative Multitasking, which is the async/await concurrency model.
 
@@ -84,7 +84,7 @@ Let's start with coroutines. These are special functions which can be suspended 
 These are created primarily with the `async def` syntax. They're also called `async functions` to distinguish them from `coroutine objects`, which are what they return.
 Our code has two coroutines; `get_page` and `main`. When we call them, we get a coroutine object. You can open an asyncio REPL with `python -m asyncio` and try it out:
 
-```
+```md
 >>> async def foo():
 ...     print("bar")
 ...
@@ -97,7 +97,7 @@ RuntimeWarning: Enable tracemalloc to get the object allocation traceback
 We get a RuntimeWarning, because calling `foo()` doesn't actually execute it; as you can see, "bar" was never printed.
 As the warning says, we need to `await` it.
 
-```
+```md
 >>> async def foo():
 ...     print("bar")
 ...
@@ -127,7 +127,7 @@ Versus the async script:
 Executed in    7.25 secs
 ```
 
-We get a **20x** performance increase with the async version.
+We get a _20x_ performance increase with the async version.
 This is how most SIREN scrapers work; exploiting an internal search api and making requests concurrently to get fast results.
 Well, that's _if_ such an api exists...
 
@@ -144,5 +144,5 @@ crunching numbers. In these cases, we use thread-based parallelism, to utilize a
 
 <br><br>
 <span class='subtext'>
-thanks for reading! if you have any suggestions, questions, criticism, et al: my contacts are in the footer.
+thanks for reading <3
 </span>
